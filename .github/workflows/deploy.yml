@@ -26,7 +26,7 @@ jobs:
         node-version: '22'
 
         
-- name: Regression tests
+    - name: Regression tests
       run: node --test tests/modern-state.test.mjs
 
     - name: Build
