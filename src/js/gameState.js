@@ -18,6 +18,8 @@ export class GameState {
     this.locationVisitCounts = { 'crossroads': 1 }; // Track visit counts for corpse decay
     this.completedObjectives = new Set();
     this.knownInformation = new Set();
+    this.memoryFragments = [];
+    this.recoveredMemoryIds = [];
     this.memoryRecovered = 0; // 0-100%
     
     // Inventory
@@ -59,6 +61,8 @@ export class GameState {
       completedObjectives: Array.from(this.completedObjectives),
       knownInformation: Array.from(this.knownInformation),
       memoryRecovered: this.memoryRecovered,
+      memoryFragments: this.memoryFragments,
+      recoveredMemoryIds: this.recoveredMemoryIds,
       inventory: this.inventory,
       equippedWeapon: this.equippedWeapon,
       equippedArmor: this.equippedArmor,
@@ -71,7 +75,7 @@ export class GameState {
   
   loadFromSave(saveData) {
     this.playerName = saveData.playerName || '';
-    this.playerHealth = saveData.playerHealth || 100;
+    this.playerHealth = saveData.playerHealth ?? 100;
     this.playerMaxHealth = saveData.playerMaxHealth || 100;
     this.currentLocation = saveData.currentLocation || 'crossroads';
     this.visitedLocations = new Set(saveData.visitedLocations || ['crossroads']);
@@ -79,6 +83,8 @@ export class GameState {
     this.completedObjectives = new Set(saveData.completedObjectives || []);
     this.knownInformation = new Set(saveData.knownInformation || []);
     this.memoryRecovered = saveData.memoryRecovered || 0;
+    this.memoryFragments = saveData.memoryFragments || [];
+    this.recoveredMemoryIds = saveData.recoveredMemoryIds || [];
     this.inventory = saveData.inventory || [];
     this.equippedWeapon = saveData.equippedWeapon || null;
     this.equippedArmor = saveData.equippedArmor || null;
@@ -188,7 +194,7 @@ export class GameState {
   }
   
   setFlag(flagName, value = true) {
-    if (flagName in this.flags) {
+    if (typeof flagName === 'string' && !['__proto__', 'constructor', 'prototype'].includes(flagName)) {
       this.flags[flagName] = value;
       
       // If this is a memory-related flag, update memory recovered
