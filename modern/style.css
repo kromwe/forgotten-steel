@@ -8,3 +8,37 @@
 #hotspots .spot-0{left:39%;top:70%}#hotspots .spot-1{left:57%;top:49%}#hotspots .spot-2{left:63%;top:75%}
 #scene.traveling #art{animation:none}
 @media(max-width:600px){.knight{width:clamp(62px,12vh,100px)}#hotspots button{max-width:45%;font-size:11px}}
+
+/* Antique metal interface, with live semantic controls. */
+:root{--gold:#d9b775;--line:#a48750;--paper:#f1e4cb}
+body{background:#0c0e0d}
+header strong{font:clamp(18px,3vw,32px) Georgia,serif;letter-spacing:.05em;text-shadow:0 2px 4px #000}
+.crest{display:inline-grid;place-items:center;background:linear-gradient(#741f1c,#35100e);border:2px solid #b99a5d;color:#e9c785;width:38px;height:48px;clip-path:polygon(0 0,100% 0,100% 80%,50% 100%,0 80%)}
+.panel,dialog{background:repeating-linear-gradient(125deg,#ffffff03 0 1px,transparent 1px 7px),linear-gradient(145deg,#22211c,#0d100e 55%,#1a1915);border:3px double #a48750;box-shadow:inset 0 0 0 3px #080a09,inset 0 0 25px #0009;padding:18px 24px}
+button{font-family:Georgia,serif;background:linear-gradient(145deg,#393329,#141614 55%,#25221b);border:3px double #a48750;border-radius:5px;box-shadow:inset 0 0 0 1px #080a09,0 2px 5px #0007}
+#actions button{text-align:center;border:3px double #b89a60;font-size:18px}
+#actions button:first-child{background:linear-gradient(135deg,#49371d,#211b12);border-color:#e0b86e}
+nav button{min-width:80px;border:3px double #8f764a;background:linear-gradient(#29251c,#111310);font-size:14px}
+nav button:before{display:block;color:#e3c080;font-size:24px;line-height:1.2}
+#inventory:before{content:'▣'}#journal:before{content:'▤'}#map:before{content:'◇'}#save:before{content:'✎'}#load:before{content:'↑'}#settings:before{content:'⚙'}
+.hud{border:3px double #a48750;background:linear-gradient(#24221c,#101310);box-shadow:0 3px 12px #0008;width:200px}
+.scene-title h1{color:#ead2a0;text-shadow:0 2px 5px #000}
+#hotspots button{border:2px solid #c7a66a;background:#17150ee8;color:#f1dfb9}
+#art{filter:saturate(1.18) contrast(1.06)}
+@media(max-width:600px){.panel{padding:12px}nav button{min-width:64px}}
+
+.title-screen{background:linear-gradient(90deg,#0b100fbb,#0b100f11),url('./assets/images/backgrounds/title_background.webp') center/cover}
+.game-logo{display:block;width:min(100%,620px);height:auto}
+.title-content{width:min(90%,850px)}
+.knight{width:clamp(85px,18vh,170px);filter:drop-shadow(2px 4px 3px #0008)}
+.knight:after{content:'';position:absolute;bottom:0;left:15%;width:70%;height:8%;background:radial-gradient(ellipse,#0009,transparent 70%);z-index:-1}
+.knight-sprite{width:100%;aspect-ratio:155/263;background:url('./assets/images/characters/knight_idle.png') center bottom/contain no-repeat;transform-origin:center bottom;animation:idle-art 4s ease-in-out infinite}
+.knight.walking .knight-sprite{background-image:url('./assets/images/characters/knight_walk.png');background-size:800% 100%;background-position:0 0;aspect-ratio:89/159;animation:walk-art .8s steps(7,end) infinite}
+@keyframes idle-art{50%{transform:scaleY(1.012)}}@keyframes walk-art{to{background-position:100% 0}}
+#actions button,.menu button{background:#161511 url('./assets/images/ui/button_normal.webp') center/100% 100% no-repeat;border:0;padding:15px 24px;text-shadow:0 2px 3px #000}
+#actions button:first-child,#actions button:hover,.menu button:hover{background-image:url('./assets/images/ui/button_hover.webp')}
+.panel{border-image:url('./assets/images/ui/interface_frame.webp') 16 fill / 12px stretch;background-color:#151411}
+nav button:before{content:''!important;display:block;width:60px;height:48px;margin:0 auto 3px;background-size:contain;background-repeat:no-repeat;background-position:center}
+#inventory:before{background-image:url('./assets/images/ui/inventory.png')}#journal:before{background-image:url('./assets/images/ui/journal.png')}#map:before{background-image:url('./assets/images/ui/map.png')}#save:before{background-image:url('./assets/images/ui/save.png')}#load:before{background-image:url('./assets/images/ui/load.png')}#settings:before{background-image:url('./assets/images/ui/settings.png')}
+#art{filter:none}
+@media(prefers-reduced-motion:reduce){.knight-sprite{animation:none!important}}
