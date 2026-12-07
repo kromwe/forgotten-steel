@@ -24,6 +24,8 @@ export class GameState {
     
     // Inventory
     this.inventory = [];
+    this.worldState = null;
+    this.captureWorldState = null;
     this.equippedWeapon = null;
     this.equippedArmor = null;
     
@@ -52,6 +54,8 @@ export class GameState {
   
   saveGame() {
     const saveData = {
+      schemaVersion: 1,
+      worldState: this.captureWorldState ? this.captureWorldState() : this.worldState,
       playerName: this.playerName,
       playerHealth: this.playerHealth,
       playerMaxHealth: this.playerMaxHealth,
@@ -69,11 +73,17 @@ export class GameState {
       flags: this.flags
     };
     
-    localStorage.setItem('forgottenSteel_saveGame', JSON.stringify(saveData));
-    return true;
+    try {
+      localStorage.setItem('forgottenSteel_saveGame', JSON.stringify(saveData));
+      return true;
+    } catch (error) {
+      console.warn('Save unavailable:', error);
+      return false;
+    }
   }
   
   loadFromSave(saveData) {
+    this.worldState = saveData.worldState || null;
     this.playerName = saveData.playerName || '';
     this.playerHealth = saveData.playerHealth ?? 100;
     this.playerMaxHealth = saveData.playerMaxHealth || 100;
