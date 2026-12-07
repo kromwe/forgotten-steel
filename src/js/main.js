@@ -362,6 +362,7 @@ class Game {
       this.storyEngine.registerNPC(id, data);
     });
     
+    this.storyEngine.restoreWorldState();
     // Restore current location description without triggering onFirstVisit
     this.storyEngine.describeCurrentLocation();
     
