@@ -42,3 +42,21 @@ nav button:before{content:''!important;display:block;width:60px;height:48px;marg
 #inventory:before{background-image:url('./assets/images/ui/inventory.png')}#journal:before{background-image:url('./assets/images/ui/journal.png')}#map:before{background-image:url('./assets/images/ui/map.png')}#save:before{background-image:url('./assets/images/ui/save.png')}#load:before{background-image:url('./assets/images/ui/load.png')}#settings:before{background-image:url('./assets/images/ui/settings.png')}
 #art{filter:none}
 @media(prefers-reduced-motion:reduce){.knight-sprite{animation:none!important}}
+
+/* Stabilization: single live button per action, no stretched raster borders. */
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{-webkit-user-select:text;user-select:text}button{touch-action:manipulation}
+.panel{border-image:none;border:3px double #b99a5d;background:linear-gradient(145deg,#24231d,#101310);padding:14px 20px}
+#actions button,.menu button,#actions button:first-child,#actions button:hover,.menu button:hover{background:linear-gradient(145deg,#393126,#141613);border:3px double #b99a5d;border-radius:6px;min-height:54px;font-size:clamp(17px,2vw,23px)}
+#actions button:first-child{background:linear-gradient(145deg,#59401e,#21190e);border-color:#e4bc72}
+.menu{max-width:400px}.menu button{text-align:center;min-height:58px}
+nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}nav button{min-width:0;padding:5px;font-size:clamp(14px,1.6vw,19px)}nav button:before{width:48px;height:38px}
+#narrative{max-width:none;font-size:clamp(18px,2vw,23px)}#details{font-size:16px}
+.hud{width:210px;border:3px double #b99a5d;padding:10px 14px}.hud progress{height:12px;accent-color:#bd3e30}
+#hotspots button{font-size:clamp(14px,1.5vw,18px);max-width:38%;background:#15150eea}
+#hotspots .spot-0{left:24%;top:60%}#hotspots .spot-1{left:76%;top:42%}#hotspots .spot-2{left:76%;top:72%}
+.knight{width:clamp(65px,13vh,120px);z-index:2}
+.knight-sprite,.knight.walking .knight-sprite{aspect-ratio:155/263}
+.knight.walking .knight-sprite{background-size:800% 100%;animation:walk-art .8s steps(7,end) infinite}
+.knight[data-facing="left"] .knight-sprite{scale:-1 1}
+#scene{isolation:isolate}header,.hud{z-index:4}
+@media(max-width:600px),(orientation:landscape) and (max-height:650px){nav{grid-template-columns:repeat(3,minmax(0,1fr))}.panel{padding:10px}.hud{width:150px}#hotspots button{font-size:13px}}
