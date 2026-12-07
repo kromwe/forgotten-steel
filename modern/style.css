@@ -26,3 +26,19 @@ nav button:before{display:block;color:#e3c080;font-size:24px;line-height:1.2}
 #hotspots button{border:2px solid #c7a66a;background:#17150ee8;color:#f1dfb9}
 #art{filter:saturate(1.18) contrast(1.06)}
 @media(max-width:600px){.panel{padding:12px}nav button{min-width:64px}}
+
+.title-screen{background:linear-gradient(90deg,#0b100fbb,#0b100f11),url('./assets/images/backgrounds/title_background.webp') center/cover}
+.game-logo{display:block;width:min(100%,620px);height:auto}
+.title-content{width:min(90%,850px)}
+.knight{width:clamp(85px,18vh,170px);filter:drop-shadow(2px 4px 3px #0008)}
+.knight:after{content:'';position:absolute;bottom:0;left:15%;width:70%;height:8%;background:radial-gradient(ellipse,#0009,transparent 70%);z-index:-1}
+.knight-sprite{width:100%;aspect-ratio:155/263;background:url('./assets/images/characters/knight_idle.png') center bottom/contain no-repeat;transform-origin:center bottom;animation:idle-art 4s ease-in-out infinite}
+.knight.walking .knight-sprite{background-image:url('./assets/images/characters/knight_walk.png');background-size:800% 100%;background-position:0 0;aspect-ratio:89/159;animation:walk-art .8s steps(7,end) infinite}
+@keyframes idle-art{50%{transform:scaleY(1.012)}}@keyframes walk-art{to{background-position:100% 0}}
+#actions button,.menu button{background:#161511 url('./assets/images/ui/button_normal.webp') center/100% 100% no-repeat;border:0;padding:15px 24px;text-shadow:0 2px 3px #000}
+#actions button:first-child,#actions button:hover,.menu button:hover{background-image:url('./assets/images/ui/button_hover.webp')}
+.panel{border-image:url('./assets/images/ui/interface_frame.webp') 16 fill / 12px stretch;background-color:#151411}
+nav button:before{content:''!important;display:block;width:60px;height:48px;margin:0 auto 3px;background-size:contain;background-repeat:no-repeat;background-position:center}
+#inventory:before{background-image:url('./assets/images/ui/inventory.png')}#journal:before{background-image:url('./assets/images/ui/journal.png')}#map:before{background-image:url('./assets/images/ui/map.png')}#save:before{background-image:url('./assets/images/ui/save.png')}#load:before{background-image:url('./assets/images/ui/load.png')}#settings:before{background-image:url('./assets/images/ui/settings.png')}
+#art{filter:none}
+@media(prefers-reduced-motion:reduce){.knight-sprite{animation:none!important}}
