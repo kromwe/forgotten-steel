@@ -60,3 +60,26 @@ nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}nav butto
 .knight[data-facing="left"] .knight-sprite{scale:-1 1}
 #scene{isolation:isolate}header,.hud{z-index:4}
 @media(max-width:600px),(orientation:landscape) and (max-height:650px){nav{grid-template-columns:repeat(3,minmax(0,1fr))}.panel{padding:10px}.hud{width:150px}#hotspots button{font-size:13px}}
+
+/* Environment polish */
+.knight{transform-origin:50% 100%}.knight:after{bottom:-2%;height:9%;background:radial-gradient(ellipse,#000b,transparent 72%)}
+#hotspots button{transform:translate(-50%,-115%);font-size:14px;padding:6px 10px;max-width:40%}
+nav button:before{width:64px;height:52px}.mist{z-index:1;animation-duration:24s}.scene-title{pointer-events:none}
+.hud span,.hud p{font-size:13px}.hud progress{height:15px}
+@media(max-height:650px){nav button:before{height:36px;width:48px}}
+
+/* Cinematic interface: independent live controls, not a flattened image. */
+main{max-width:none}#scene{height:70dvh;border-bottom:3px double #b99a5d}
+header{position:absolute;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:6px 16px;background:linear-gradient(#211d15,#100f0c);border-bottom:3px double #b99a5d;letter-spacing:0}
+header strong,header h1{font:clamp(18px,2.2vw,32px) Georgia,serif;color:#e8c995;margin:0;text-shadow:0 2px 3px #000}
+header h1{text-align:center}.top-controls{display:flex;justify-content:flex-end;gap:6px}.top-controls button{padding:6px 12px;min-height:44px;font-size:clamp(14px,1.4vw,19px);background:linear-gradient(#393025,#15120e)}
+.top-controls button:before{display:inline-block!important;width:22px!important;height:22px!important;vertical-align:middle;margin:0 6px 0 0!important;background-size:contain}
+.hud{top:76px;left:22px;width:min(300px,42%);border:4px double #b99a5d;background:linear-gradient(#33251c,#15110e);padding:9px 14px}.hud span{font:18px Georgia,serif;color:#efd6a6}.hud progress{height:15px;accent-color:#a62820}
+.panel{padding:10px 18px;background:linear-gradient(135deg,#29231b,#15120f);border:5px double #a98b56;box-shadow:inset 0 0 0 2px #100e0b,inset 0 0 30px #0009}
+#narrative{text-align:center;max-width:1100px;margin:6px auto 12px;color:#f1e4cb;font-size:clamp(18px,2vw,24px)}
+#actions{display:flex;gap:10px;margin:8px 0}#actions button,#actions button:first-child{background:linear-gradient(135deg,#403428,#1a1611);border:4px double #c2a16a;border-radius:7px;min-height:58px;color:#f4dfb9;text-shadow:0 2px 3px #000}
+#actions button:before{content:attr(data-symbol);margin-right:10px;color:#e7c88c;font-size:24px}
+nav{grid-template-columns:repeat(4,minmax(0,1fr));margin:8px 0;padding-top:8px}nav button:before{display:inline-block;width:32px;height:28px;vertical-align:middle;margin:0 6px 0 0}
+#hotspots button{background:linear-gradient(#33291d,#14110d);border:3px double #c2a16a;border-radius:6px;color:#f5e1bc;text-shadow:0 2px 3px #000}
+@media(max-width:700px){header{grid-template-columns:1fr 1fr;padding:6px}header h1{grid-row:2;grid-column:1/-1}.top-controls button{padding:4px 7px}.top-controls button:before{display:none!important}.hud{top:105px}#scene{height:55dvh}}
+@media(orientation:landscape) and (max-height:650px){main{display:block}#scene{height:68dvh}.panel{max-height:none;overflow:visible}header h1{font-size:20px}.hud{top:64px}nav{grid-template-columns:repeat(4,minmax(0,1fr))}}
