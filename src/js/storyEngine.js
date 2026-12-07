@@ -33,6 +33,7 @@ export class StoryEngine {
     this.originalHandlers = null;
     
     this.initializeCommandHandlers();
+    this.gameState.captureWorldState = () => this.captureWorldState();
   }
   
   initializeAmbientCreatures() {
@@ -157,6 +158,30 @@ export class StoryEngine {
     });
   }
   
+  captureWorldState() {
+    return {
+      locations: Object.fromEntries(Object.entries(this.locations).map(([id, loc]) => [id, { items: loc.items || [], npcs: loc.npcs || [] }])),
+      items: Object.fromEntries(Object.entries(this.items).map(([id, item]) => [id, { hidden: !!item.hidden }])),
+      corpses: Object.fromEntries(Object.entries(this.npcs).filter(([, npc]) => npc.isCorpse))
+    };
+  }
+
+  restoreWorldState() {
+    const world = this.gameState.worldState;
+    if (!world) return;
+    for (const [id, data] of Object.entries(world.locations || {})) {
+      if (this.locations[id]) Object.assign(this.locations[id], data);
+    }
+    for (const [id, data] of Object.entries(world.items || {})) {
+      if (this.items[id]) this.items[id].hidden = data.hidden;
+    }
+    for (const [id, corpse] of Object.entries(world.corpses || {})) {
+      if (!corpse.isCorpse) continue;
+      corpse.onExamine = (_state, terminal) => terminal.print(corpse.description, 'examine-result');
+      this.npcs[id] = corpse;
+    }
+  }
+
   registerLocation(id, data) {
     this.locations[id] = cloneStoryData(data);
   }
@@ -555,6 +580,7 @@ export class StoryEngine {
         }
         
         location.items.push(item.id);
+        this.gameState.saveGame();
         
         this.terminal.print(`You drop the ${item.name}.`, 'action-result');
         
@@ -1108,6 +1134,7 @@ export class StoryEngine {
         this.terminal.print(`- ${item.name}`, 'item-found');
       }
       corpse.loot.shift(); // Remove the item from loot
+      this.gameState.saveGame();
     }
   }
   
@@ -1125,6 +1152,7 @@ export class StoryEngine {
         
         // Remove the item from loot
         corpse.loot.splice(index, 1);
+        this.gameState.saveGame();
       }
     }
   }
@@ -1176,6 +1204,7 @@ export class StoryEngine {
     for (const corpseInfo of corpsesToRemove) {
       location.npcs.splice(corpseInfo.index, 1);
       delete this.npcs[corpseInfo.npcId];
+      this.gameState.saveGame();
       // Loot is automatically lost when corpse is removed
     }
   }
