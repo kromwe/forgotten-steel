@@ -58,3 +58,40 @@ test('legacy saves initialize missing memory fields', () => {
   assert.deepEqual(state.memoryFragments, []);
   assert.deepEqual(state.recoveredMemoryIds, []);
 });
+
+import { StoryEngine } from '../src/js/storyEngine.js';
+import { existsSync } from 'node:fs';
+const makeStory = state => {
+  const story = new StoryEngine(state, { registerCommand() {}, print() {} }, null);
+  for (const [id, data] of Object.entries(gameData.locations)) story.registerLocation(id, data);
+  for (const [id, data] of Object.entries(gameData.items)) story.registerItem(id, data);
+  for (const [id, data] of Object.entries(gameData.npcs)) story.registerNPC(id, data);
+  return story;
+};
+test('world changes persist without mutating original data', () => {
+  const state = new GameState();
+  const story = makeStory(state);
+  story.locations.crossroads.items = ['branch'];
+  story.locations.crossroads.npcs = ['test_corpse'];
+  story.npcs.test_corpse = { isCorpse: true, description: 'Remains', loot: [] };
+  state.saveGame();
+  const restored = new GameState();
+  restored.loadFromSave(saved());
+  const loaded = makeStory(restored);
+  loaded.restoreWorldState();
+  assert.deepEqual(loaded.locations.crossroads.items, ['branch']);
+  assert.equal(loaded.npcs.test_corpse.isCorpse, true);
+  assert.notDeepEqual(makeStory(new GameState()).locations.crossroads.items, ['branch']);
+});
+test('static location references and explicit images exist', () => {
+  for (const loc of Object.values(gameData.locations)) {
+    for (const dest of Object.values(loc.exits || {})) {
+      if (typeof dest === 'string') assert.ok(gameData.locations[dest], dest);
+    }
+    for (const id of loc.items || []) assert.ok(gameData.items[id], id);
+    for (const id of loc.npcs || []) assert.ok(gameData.npcs[id], id);
+    for (const path of [loc.images?.default, ...Object.values(loc.images?.conditions || {})]) {
+      if (typeof path === 'string' && path.startsWith('/assets/')) assert.ok(existsSync('src' + path), path);
+    }
+  }
+});
