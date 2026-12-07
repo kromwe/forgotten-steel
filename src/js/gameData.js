@@ -509,8 +509,7 @@ export const gameData = {
       scene: "wizard_tower_exterior",
       description: "A tall, twisted tower rises before you, its black stone seeming to absorb the light around it. The forest has been cleared in a perfect circle around the structure, and the ground is barren and cracked.",
       exits: {
-        west: "deep_forest",
-        enter: "wizard_tower_entrance"
+        west: "deep_forest"
       },
       features: [
         {
@@ -523,7 +522,7 @@ export const gameData = {
         },
         {
           keywords: ["door", "entrance"],
-          description: "A heavy iron door stands at the base of the tower, covered in strange arcane symbols."
+          description: "A heavy iron door stands at the base of the tower, covered in strange arcane symbols. The tower interior is not yet available in this foundation build."
         },
         {
           keywords: ["symbols", "runes", "markings"],
