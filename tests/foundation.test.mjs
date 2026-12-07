@@ -91,7 +91,7 @@ test('static location references and explicit images exist', () => {
     for (const id of loc.items || []) assert.ok(gameData.items[id], id);
     for (const id of loc.npcs || []) assert.ok(gameData.npcs[id], id);
     for (const path of [loc.images?.default, ...Object.values(loc.images?.conditions || {})]) {
-      if (typeof path === 'string' && path.startsWith('/assets/')) assert.ok(existsSync('src' + path), path);
+      if (typeof path === 'string' && path.startsWith('assets/')) assert.ok(existsSync('src/' + path), path);
     }
   }
 });
