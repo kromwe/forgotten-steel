@@ -1,6 +1,6 @@
 {
   "name": "forgotten-steel",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "description": "A WebGL text adventure game",
   "main": "electron-main.js",
   "homepage": "https://github.com/kromwe/forgotten-steel/",
