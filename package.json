@@ -1,6 +1,6 @@
 {
   "name": "forgotten-steel",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "description": "A WebGL text adventure game",
   "main": "electron-main.js",
   "homepage": "https://github.com/kromwe/forgotten-steel/",
@@ -11,7 +11,7 @@
     "electron-dev": "concurrently \"npm start\" \"wait-on http://localhost:3000 && NODE_ENV=development electron .\"",
     "build-electron": "npm run build && electron-builder",
     "dist": "npm run build && electron-builder --publish=never",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --experimental-default-type=module --test tests/*.test.mjs"
   },
   "keywords": [
     "webgl",
@@ -64,7 +64,9 @@
     "mac": {
       "target": {
         "target": "zip",
-        "arch": ["x64"]
+        "arch": [
+          "x64"
+        ]
       },
       "category": "public.app-category.games",
       "minimumSystemVersion": "10.15.0"

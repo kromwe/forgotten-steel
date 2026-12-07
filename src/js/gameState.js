@@ -18,10 +18,14 @@ export class GameState {
     this.locationVisitCounts = { 'crossroads': 1 }; // Track visit counts for corpse decay
     this.completedObjectives = new Set();
     this.knownInformation = new Set();
+    this.memoryFragments = [];
+    this.recoveredMemoryIds = [];
     this.memoryRecovered = 0; // 0-100%
     
     // Inventory
     this.inventory = [];
+    this.worldState = null;
+    this.captureWorldState = null;
     this.equippedWeapon = null;
     this.equippedArmor = null;
     
@@ -50,6 +54,8 @@ export class GameState {
   
   saveGame() {
     const saveData = {
+      schemaVersion: 1,
+      worldState: this.captureWorldState ? this.captureWorldState() : this.worldState,
       playerName: this.playerName,
       playerHealth: this.playerHealth,
       playerMaxHealth: this.playerMaxHealth,
@@ -59,19 +65,27 @@ export class GameState {
       completedObjectives: Array.from(this.completedObjectives),
       knownInformation: Array.from(this.knownInformation),
       memoryRecovered: this.memoryRecovered,
+      memoryFragments: this.memoryFragments,
+      recoveredMemoryIds: this.recoveredMemoryIds,
       inventory: this.inventory,
       equippedWeapon: this.equippedWeapon,
       equippedArmor: this.equippedArmor,
       flags: this.flags
     };
     
-    localStorage.setItem('forgottenSteel_saveGame', JSON.stringify(saveData));
-    return true;
+    try {
+      localStorage.setItem('forgottenSteel_saveGame', JSON.stringify(saveData));
+      return true;
+    } catch (error) {
+      console.warn('Save unavailable:', error);
+      return false;
+    }
   }
   
   loadFromSave(saveData) {
+    this.worldState = saveData.worldState || null;
     this.playerName = saveData.playerName || '';
-    this.playerHealth = saveData.playerHealth || 100;
+    this.playerHealth = saveData.playerHealth ?? 100;
     this.playerMaxHealth = saveData.playerMaxHealth || 100;
     this.currentLocation = saveData.currentLocation || 'crossroads';
     this.visitedLocations = new Set(saveData.visitedLocations || ['crossroads']);
@@ -79,6 +93,8 @@ export class GameState {
     this.completedObjectives = new Set(saveData.completedObjectives || []);
     this.knownInformation = new Set(saveData.knownInformation || []);
     this.memoryRecovered = saveData.memoryRecovered || 0;
+    this.memoryFragments = saveData.memoryFragments || [];
+    this.recoveredMemoryIds = saveData.recoveredMemoryIds || [];
     this.inventory = saveData.inventory || [];
     this.equippedWeapon = saveData.equippedWeapon || null;
     this.equippedArmor = saveData.equippedArmor || null;
@@ -188,7 +204,7 @@ export class GameState {
   }
   
   setFlag(flagName, value = true) {
-    if (flagName in this.flags) {
+    if (typeof flagName === 'string' && !['__proto__', 'constructor', 'prototype'].includes(flagName)) {
       this.flags[flagName] = value;
       
       // If this is a memory-related flag, update memory recovered

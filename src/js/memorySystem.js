@@ -20,7 +20,7 @@ export class MemorySystem {
       title: memoryData.title || 'Forgotten Memory',
       text: memoryData.text || 'A fragment of memory returns to you...',
       flashImage: memoryData.flashImage || null,
-      recovered: false,
+      recovered: this.gameState.recoveredMemoryIds.includes(id),
       importance: memoryData.importance || 'minor', // minor, major, critical
       relatedObjectives: memoryData.relatedObjectives || [],
       onRecovered: memoryData.onRecovered || null
@@ -84,8 +84,9 @@ export class MemorySystem {
     memory.recovered = true;
     
     // Update game state
-    this.gameState.memoryRecovered += 1;
-    this.gameState.knownInformation.push({
+    this.gameState.recoveredMemoryIds.push(memoryId);
+    this.gameState.memoryRecovered = Math.min(100, this.gameState.memoryRecovered + 1);
+    this.gameState.knownInformation.add({
       type: 'memory',
       title: memory.title,
       text: memory.text,
@@ -107,6 +108,7 @@ export class MemorySystem {
       });
     }
     
+    this.gameState.saveGame();
     return true;
   }
   

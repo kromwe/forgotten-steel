@@ -9,7 +9,7 @@ export const gameData = {
       scene: "crossroads",
       // Image configuration for different states
       images: {
-        default: "/assets/images/Forest_Path.png"
+        default: "assets/images/Forest_Path.png"
       },
       description: "You stand at a dusty crossroads. The dirt beneath your feet is stained with what appears to be dried blood—your blood. Your head throbs with pain, and your memory is a fog. Paths lead in four directions through the surrounding forest.",
       exits: {
@@ -80,10 +80,10 @@ export const gameData = {
       scene: "village_outskirts",
       // Image configuration with event-based variants
       images: {
-        default: "/assets/images/Village_Entrance.png",
+        default: "assets/images/Village_Entrance.png",
         conditions: {
-          "npc:small_creature": "/assets/images/Wolf_Children.png",
-          "flag:savedChildren": "/assets/images/Forest_Path.png"
+          "npc:small_creature": "assets/images/Wolf_Children.png",
+          "flag:savedChildren": "assets/images/Forest_Path.png"
         }
       },
       description: "The forest thins as the path approaches what appears to be a small village. Nearby, you hear children screaming in terror.",
@@ -148,7 +148,7 @@ export const gameData = {
       scene: "village_entrance",
       // Image configuration with time and event variants
       images: {
-        default: "/assets/images/Village_Entrance.png"
+        default: "assets/images/Village_Entrance.png"
       },
       description: "You stand at the entrance to a modest village. Simple wooden buildings line a central dirt road. Villagers move about, though they seem wary and on edge.",
       exits: {
@@ -184,7 +184,7 @@ export const gameData = {
       scene: "village_square",
       // Image configuration for village square
       images: {
-        default: "/assets/images/Cottage.png"
+        default: "assets/images/Cottage.png"
       },
       description: "The central square of the village. A well sits in the middle, and villagers gather in small groups, speaking in hushed tones. A village elder stands near the well.",
       exits: {
@@ -313,7 +313,7 @@ export const gameData = {
       name: "Forest Path - North",
       scene: "forest_path",
       images: {
-        default: "/assets/images/Forest_Path.png"
+        default: "assets/images/Forest_Path.png"
       },
       description: "The forest path continues northward. The trees are thinner here, allowing more sunlight to filter through.",
       exits: {
@@ -345,7 +345,7 @@ export const gameData = {
       scene: "cave_entrance",
       // Image configuration for before/after states
       images: {
-        default: "/assets/images/Forest_Path.png"
+        default: "assets/images/Forest_Path.png"
       },
       description: "A dark cave mouth opens in the side of a small hill. Strange scratches mark the rocks around the entrance, and an unnatural silence hangs in the air.",
       exits: {
@@ -509,8 +509,7 @@ export const gameData = {
       scene: "wizard_tower_exterior",
       description: "A tall, twisted tower rises before you, its black stone seeming to absorb the light around it. The forest has been cleared in a perfect circle around the structure, and the ground is barren and cracked.",
       exits: {
-        west: "deep_forest",
-        enter: "wizard_tower_entrance"
+        west: "deep_forest"
       },
       features: [
         {
@@ -523,7 +522,7 @@ export const gameData = {
         },
         {
           keywords: ["door", "entrance"],
-          description: "A heavy iron door stands at the base of the tower, covered in strange arcane symbols."
+          description: "A heavy iron door stands at the base of the tower, covered in strange arcane symbols. The tower interior is not yet available in this foundation build."
         },
         {
           keywords: ["symbols", "runes", "markings"],

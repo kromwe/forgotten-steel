@@ -56,10 +56,7 @@ class Game {
       weapon: null,
       armor: null
     };
-    this.gameState.flags = {};
-    this.gameState.memoryFragments = [];
-    this.gameState.memoryRecovered = 0;
-    this.gameState.knownInformation = [];
+    this.gameLoopFrame = null;
     
     this.init();
   }
@@ -229,6 +226,7 @@ class Game {
       // Initialize GameState and load from save data using proper method
       this.gameState = new GameState();
       this.gameState.loadFromSave(saveData);
+      this.cleanupGameSystems();
       
       // Restore main game properties
       this.playerName = saveData.playerName || '';
@@ -264,12 +262,7 @@ class Game {
       alert(errorMsg);
       console.error('Load game error:', error);
       
-      // Optionally clear the corrupted save
-      try {
-        localStorage.removeItem('forgottenSteel_saveGame');
-      } catch (e) {
-        console.error('Failed to clear corrupted save:', e);
-      }
+      // Preserve the save for recovery instead of deleting it on failure.
     }
   }
   
@@ -369,6 +362,7 @@ class Game {
       this.storyEngine.registerNPC(id, data);
     });
     
+    this.storyEngine.restoreWorldState();
     // Restore current location description without triggering onFirstVisit
     this.storyEngine.describeCurrentLocation();
     
@@ -396,8 +390,9 @@ class Game {
     this.cleanupGameSystems();
     
     // Reset game state
-    this.gameState.reset();
-    this.gameState.playerName = characterName;
+    this.gameState.newGame(characterName);
+    this.terminalHistory = [];
+    this.gameProgress = { memoryFragments: [], questFlags: {}, visitedLocations: [], defeatedEnemies: [], discoveredItems: [] };
     
     // Transition to the game screen
     this.showScreen('game-screen');
@@ -413,6 +408,10 @@ class Game {
   }
   
   cleanupGameSystems() {
+    if (this.gameLoopFrame !== null) {
+      cancelAnimationFrame(this.gameLoopFrame);
+      this.gameLoopFrame = null;
+    }
     // Clean up existing terminal if it exists
     if (this.terminal) {
       this.terminal.cleanup();
@@ -446,7 +445,7 @@ class Game {
     await this.initializeImageSystem();
     
     // Initialize Memory System
-    this.memorySystem = new MemorySystem(this.gameState, this.terminal, this.webglRenderer, null);
+    this.memorySystem = new MemorySystem(this.gameState, this.terminal, this.webglRenderer, this.audioManager);
     initializeMemorySystem(this.memorySystem);
     
     // Initialize Story Engine
@@ -545,6 +544,7 @@ class Game {
   }
   
   startGameLoop() {
+    if (this.gameLoopFrame !== null) cancelAnimationFrame(this.gameLoopFrame);
     const gameLoop = () => {
       // Update memory system for flash effects
       if (this.memorySystem) {
@@ -552,11 +552,11 @@ class Game {
       }
       
       // Continue the loop
-      requestAnimationFrame(gameLoop);
+      this.gameLoopFrame = requestAnimationFrame(gameLoop);
     };
     
     // Start the loop
-    requestAnimationFrame(gameLoop);
+    this.gameLoopFrame = requestAnimationFrame(gameLoop);
   }
 }
 

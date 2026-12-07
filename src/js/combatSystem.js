@@ -604,6 +604,7 @@ export class CombatSystem {
       this.createCorpse();
     }
     
+    this.gameState.saveGame();
     // End combat
     this.endCombat();
   }
@@ -649,7 +650,7 @@ export class CombatSystem {
       createdAtVisitCount: this.gameState.getLocationVisitCount(this.gameState.currentLocation),
       decayState: 'fresh', // fresh, rotting, decayed
       onExamine: (gameState, terminal, storyEngine) => {
-        terminal.print(`The ${this.currentEnemy.name.toLowerCase()} lies motionless. Its body shows the wounds from your battle.`, 'examine-result');
+        terminal.print(`The ${corpse.originalEnemy.toLowerCase()} lies motionless. Its body shows the wounds from your battle.`, 'examine-result');
         
         // Check if there are loot items to find
         if (corpse.loot && corpse.loot.length > 0) {

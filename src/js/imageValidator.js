@@ -25,7 +25,7 @@ export class ImageValidator {
       const exists = await new Promise((resolve) => {
         img.onload = () => resolve(true);
         img.onerror = () => resolve(false);
-        img.src = `assets/images/${imagePath}`;
+        img.src = imagePath.startsWith('assets/') ? imagePath : `assets/images/${imagePath}`;
       });
 
       // Cache the result
