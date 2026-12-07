@@ -2,9 +2,9 @@ import {newGame,transition,decodeSave} from './engine/state.mjs';
 const $=id=>document.getElementById(id);
 const key='forgottenSteel.modern.v1';
 const scenes={
-crossroads:{title:'The Crossroads',art:'Forest_Path.png',text:'You awaken on a lonely forest road. Your past is lost, but something in the earth seems familiar.',actions:[['Inspect the ground',{type:'inspect'}],['Follow the forest path',{type:'move',destination:'forest'}]]},
-forest:{title:'The Forest',art:'Forest_Path.png',text:'The trees close around you. A sturdy fallen branch lies beside the trail. A village is visible beyond the woods.',actions:[['Take the branch',{type:'take',item:'branch'}],['Continue to village',{type:'move',destination:'village'}],['Return to crossroads',{type:'move',destination:'crossroads'}]]},
-village:{title:'Village Entrance',art:'Village_Entrance.png',text:'A quiet village stands before you. This is the boundary of the modern foundation prototype.',actions:[['Return to forest',{type:'move',destination:'forest'}]]}};
+crossroads:{title:'The Crossroads',art:'backgrounds/crossroads.webp',text:'You awaken on a lonely forest road. Your past is lost, but something in the earth seems familiar.',actions:[['Inspect the ground',{type:'inspect'}],['Follow the forest path',{type:'move',destination:'forest'}]]},
+forest:{title:'The Forest',art:'backgrounds/forest.webp',text:'The trees close around you. A sturdy fallen branch lies beside the trail. A village is visible beyond the woods.',actions:[['Take the branch',{type:'take',item:'branch'}],['Continue to village',{type:'move',destination:'village'}],['Return to crossroads',{type:'move',destination:'crossroads'}]]},
+village:{title:'Village Entrance',art:'backgrounds/village.webp',text:'A quiet village stands before you. This is the boundary of the modern foundation prototype.',actions:[['Return to forest',{type:'move',destination:'forest'}]]}};
 let state=newGame('Knight');
 let moving=false;
 let motion=null;
