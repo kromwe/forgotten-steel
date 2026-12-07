@@ -60,3 +60,10 @@ nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}nav butto
 .knight[data-facing="left"] .knight-sprite{scale:-1 1}
 #scene{isolation:isolate}header,.hud{z-index:4}
 @media(max-width:600px),(orientation:landscape) and (max-height:650px){nav{grid-template-columns:repeat(3,minmax(0,1fr))}.panel{padding:10px}.hud{width:150px}#hotspots button{font-size:13px}}
+
+/* Environment polish */
+.knight{transform-origin:50% 100%}.knight:after{bottom:-2%;height:9%;background:radial-gradient(ellipse,#000b,transparent 72%)}
+#hotspots button{transform:translate(-50%,-115%);font-size:14px;padding:6px 10px;max-width:40%}
+nav button:before{width:64px;height:52px}.mist{z-index:1;animation-duration:24s}.scene-title{pointer-events:none}
+.hud span,.hud p{font-size:13px}.hud progress{height:15px}
+@media(max-height:650px){nav button:before{height:36px;width:48px}}
