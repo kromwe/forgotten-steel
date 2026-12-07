@@ -9,7 +9,8 @@ let state=newGame('Knight');
 let moving=false;
 let motion=null;
 let generation=0;
-const points=[[24,66],[76,42],[76,66]];
+const points=[[39,70],[57,49],[63,75]];
+const depthScale=y=>Math.max(.55,Math.min(1.05,.55+(y-49)*.45/27));
 function cancelMovement(){generation++;motion?.cancel();motion=null;moving=false;$('knight').classList.remove('walking');$('scene').classList.remove('traveling');for(const el of document.querySelectorAll('#game button,#game input'))el.disabled=false;}
 function status(s){$('status').textContent=s}
 function render(){const scene=scenes[state.location];$('location').textContent=scene.title;$('health-bar').value=state.health;$('health').textContent='Health '+state.health+' / 100';if($('art').getAttribute('src')!=='./assets/images/'+scene.art)$('art').src='./assets/images/'+scene.art;$('art').alt=scene.title;$('narrative').textContent=scene.text;$('details').textContent='Inventory: '+(state.inventory.join(', ')||'Empty')+' · Memories: '+state.memories.length;$('actions').replaceChildren();$('hotspots').replaceChildren();for(const [index,[label,action]] of scene.actions.entries()){if(action.type==='inspect'&&state.memories.length||action.type==='take'&&state.inventory.includes('branch'))continue;const button=document.createElement('button');button.textContent=label;button.addEventListener('click',()=>act(action,index));$('actions').append(button);const spot=document.createElement('button');spot.textContent=label;spot.className='spot-'+index;spot.addEventListener('click',()=>act(action,index));$('hotspots').append(spot)}}
@@ -23,7 +24,7 @@ const token=++generation;moving=true;
 const knight=$('knight');knight.classList.add('walking');$('scene').classList.add('traveling');
 for(const el of document.querySelectorAll('#game button,#game input'))if(el.id!=='menu')el.disabled=true;
 status('Moving…');
-try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&typeof knight.animate==='function'){motion=knight.animate([{left:'45%',top:'58%'},{left:x+'%',top:y+'%'}],{duration:850,easing:'ease-in-out',fill:'forwards'});await motion.finished}}
+try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&typeof knight.animate==='function'){motion=knight.animate([{left:'50%',top:'76%',transform:'translate(-50%,-100%) scale(1)',transformOrigin:'50% 100%'},{left:x+'%',top:y+'%',transform:'translate(-50%,-100%) scale('+depthScale(y)+')',transformOrigin:'50% 100%'}],{duration:1100,easing:'ease-in-out',fill:'forwards'});await motion.finished}}
 catch{if(token!==generation)return}
 if(token!==generation)return;
 cancelMovement();state=next;render();status(action.type==='inspect'?'A fragment of your past returns.':action.type==='take'?'Branch collected.':'');
