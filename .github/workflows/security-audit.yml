@@ -1,0 +1,18 @@
+name: Dependency security audit
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Audit all locked dependencies
+        run: npm audit --package-lock-only --json > audit.json || { cat audit.json; exit 1; }
